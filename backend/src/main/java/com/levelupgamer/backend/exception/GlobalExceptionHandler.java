@@ -52,4 +52,10 @@ public class GlobalExceptionHandler {
         cuerpo.put("mensaje", mensaje);
         return ResponseEntity.status(status).body(cuerpo);
     }
+
+    //Error 401: correo o contraseña incorrectos en login
+    @ExceptionHandler(CredencialesInvalidasException.class)
+    public ResponseEntity<Map<String, Object>> credenciales(CredencialesInvalidasException ex) {
+        return respuesta(HttpStatus.UNAUTHORIZED, ex.getMessage());
+    }
 }
