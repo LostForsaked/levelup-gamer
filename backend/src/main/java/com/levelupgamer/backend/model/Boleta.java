@@ -37,6 +37,12 @@ public class Boleta {
     @Column(length = 300)
     private String direccionEnvio;
 
+    @Column(length = 100)
+    private String nombreCliente;
+
+    @Column(length = 100)
+    private String correoCliente;
+
     @ManyToOne
     @JoinColumn(name = "id_usuario")
     private Usuario usuario;
