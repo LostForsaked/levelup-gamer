@@ -2,6 +2,7 @@ package com.levelupgamer.backend.controller;
 
 import com.levelupgamer.backend.dto.UsuarioRequest;
 import com.levelupgamer.backend.dto.UsuarioResponse;
+import com.levelupgamer.backend.service.EmailService;
 import com.levelupgamer.backend.service.UsuarioService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -17,11 +18,15 @@ import java.util.List;
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
+    private final EmailService emailService;
 
     //Registro desde la vista de los clientes
     @PostMapping("/registro")
-    public ResponseEntity<UsuarioResponse> registrar(@Valid @RequestBody UsuarioRequest request){
+    public ResponseEntity<UsuarioResponse> registrar(@Valid @RequestBody UsuarioRequest request) {
         var creado = usuarioService.registrar(request.toEntity());
+        // Correo de bienvenida. Solo en el registro público; los usuarios que crea
+        // el administrador desde el panel no reciben este correo.
+        emailService.enviarBienvenida(creado);
         return ResponseEntity.status(HttpStatus.CREATED).body(UsuarioResponse.from(creado));
     }
 

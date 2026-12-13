@@ -3,6 +3,7 @@ package com.levelupgamer.backend.controller;
 import com.levelupgamer.backend.dto.BoletaRequest;
 import com.levelupgamer.backend.dto.BoletaResponse;
 import com.levelupgamer.backend.service.BoletaService;
+import com.levelupgamer.backend.service.EmailService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -19,6 +20,7 @@ import java.util.List;
 public class BoletaController {
 
     private final BoletaService boletaService;
+    private final EmailService emailService;
 
     //confirma la compra (checkout). vista "checkout", botón "pagar"
     @PostMapping
@@ -29,7 +31,10 @@ public class BoletaController {
                 && !(authentication instanceof AnonymousAuthenticationToken))
                 ? authentication.getName() : null;
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(boletaService.crear(request, correo));
+        BoletaResponse boleta = boletaService.crear(request, correo);
+        // Confirmación de la orden al correo escrito en el checkout.
+        emailService.enviarConfirmacionOrden(boleta);
+        return ResponseEntity.status(HttpStatus.CREATED).body(boleta);
     }
     //lista las ordenes
     @GetMapping
