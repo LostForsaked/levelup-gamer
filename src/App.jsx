@@ -25,6 +25,7 @@ import AdminCategorias from './pages/admin/AdminCategorias';
 import Blogs from './pages/Blogs';
 import DetalleBlog from './pages/DetalleBlog';
 import Contacto from './pages/Contacto';
+import Nosotros from './pages/Nosotros';
 
 // Marcador temporal: cada uno se reemplaza por su página real a medida que la hagamos.
 const Pendiente = ({ nombre }) => (
@@ -50,7 +51,7 @@ export default function App() {
         <Route path="/pago-fallido" element={<PagoFallido />} />
         <Route path="/login" element={<Login />} />
         <Route path="/registro" element={<Registro />} />
-        <Route path="/nosotros" element={<Pendiente nombre="Nosotros" />} />
+        <Route path="/nosotros" element={<Nosotros/>} />
         <Route path="/blogs" element={<Blogs />} />
         <Route path="/blogs/:id" element={<DetalleBlog />} />
         <Route path="/contacto" element={<Contacto/>} />
