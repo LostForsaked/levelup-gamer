@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { GoogleLogin } from '@react-oauth/google';
 import { useAuth } from '../context/AuthContext';
 import { mensajeDeError } from '../api/api';
 import Campo from '../components/Campo';
-import { validarCorreo, validarPassword } from '../utils/Validaciones';
+import { validarCorreo, validarPassword } from '../utils/validaciones';
 
 export default function Login() {
-  const { login } = useAuth();
+  const { login, loginConGoogle } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -15,7 +16,6 @@ export default function Login() {
   const [errorApi, setErrorApi] = useState('');
   const [enviando, setEnviando] = useState(false);
 
-  // Los errores se calculan en cada render: así la validación es en tiempo real.
   const errores = {
     correo: validarCorreo(valores.correo),
     password: validarPassword(valores.password),
@@ -25,6 +25,13 @@ export default function Login() {
   const cambiar = (e) => setValores({ ...valores, [e.target.name]: e.target.value });
   const tocar = (e) => setTocados({ ...tocados, [e.target.name]: true });
 
+  // Cada rol aterriza en su vista.
+  const irAlInicio = (usuario) => {
+    const rol = usuario.tipoUsuario.toUpperCase();
+    const destino = rol === 'ADMINISTRADOR' ? '/admin' : rol === 'VENDEDOR' ? '/admin/productos' : '/';
+    navigate(destino, { replace: true });
+  };
+
   const enviar = async (e) => {
     e.preventDefault();
     setTocados({ correo: true, password: true });
@@ -33,18 +40,23 @@ export default function Login() {
     setEnviando(true);
     setErrorApi('');
     try {
-      // POST /auth/login. El token y el usuario quedan guardados por AuthContext.
-      const usuario = await login(valores.correo.trim(), valores.password);
-
-      // Cada rol aterriza en su vista.
-      const rol = usuario.tipoUsuario.toUpperCase();
-      const destino = rol === 'ADMINISTRADOR' ? '/admin' : rol === 'VENDEDOR' ? '/admin/productos' : '/';
-      navigate(destino, { replace: true });
+      // POST /auth/login
+      irAlInicio(await login(valores.correo.trim(), valores.password));
     } catch (error) {
-      // 401 -> "Correo o contraseña incorrectos"; sin conexión -> mensaje genérico.
       setErrorApi(mensajeDeError(error));
     } finally {
       setEnviando(false);
+    }
+  };
+
+  // Google entrega "credential" (el ID token) y se lo enviamos al backend: POST /auth/google.
+  // 401 = token inválido; 409 = correo no permitido o cuenta de personal (solo con contraseña).
+  const alEntrarConGoogle = async (respuesta) => {
+    setErrorApi('');
+    try {
+      irAlInicio(await loginConGoogle(respuesta.credential));
+    } catch (error) {
+      setErrorApi(mensajeDeError(error));
     }
   };
 
@@ -52,7 +64,6 @@ export default function Login() {
     <div className="container py-5" style={{ maxWidth: 440 }}>
       <h2 className="mb-4 text-center">Inicio de sesión</h2>
 
-      {/* Mensaje que llega desde el registro exitoso */}
       {location.state?.registrado && (
         <div className="alert alert-success">Cuenta creada. Ya puedes iniciar sesión.</div>
       )}
@@ -70,6 +81,12 @@ export default function Login() {
           {enviando ? 'Ingresando...' : 'Ingresar'}
         </button>
       </form>
+
+      <div className="text-center text-muted my-3">o</div>
+      <div className="d-flex justify-content-center">
+        <GoogleLogin onSuccess={alEntrarConGoogle}
+                     onError={() => setErrorApi('No se pudo iniciar sesión con Google')} />
+      </div>
 
       <p className="text-center mt-3">
         ¿No tienes cuenta? <Link to="/registro">Regístrate</Link>
