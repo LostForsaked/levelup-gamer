@@ -6,6 +6,10 @@ import Productos from './pages/Productos';
 import DetalleProducto from './pages/DetalleProducto';
 import Login from './pages/Login';
 import Registro from './pages/Registro';
+import Carrito from './pages/Carrito';
+import Checkout from './pages/Checkout';
+import CompraExitosa from './pages/CompraExitosa';
+import PagoFallido from './pages/PagoFallido';
 
 // Marcador temporal: cada uno se reemplaza por su página real a medida que la hagamos.
 const Pendiente = ({ nombre }) => (
@@ -25,11 +29,11 @@ export default function App() {
         <Route path="/productos/:id" element={<DetalleProducto />} />
         <Route path="/categorias" element={<Pendiente nombre="Categorías" />} />
         <Route path="/ofertas" element={<Pendiente nombre="Ofertas" />} />
-        <Route path="/carrito" element={<Pendiente nombre="Carrito" />} />
-        <Route path="/checkout" element={<Pendiente nombre="Checkout" />} />
+        <Route path="/carrito" element={<Carrito />} />
+        <Route path="/checkout" element={<Checkout />} />
         {/* Rutas a las que el backend redirige al cliente después de Webpay */}
-        <Route path="/compra-exitosa" element={<Pendiente nombre="Compra exitosa" />} />
-        <Route path="/pago-fallido" element={<Pendiente nombre="Pago fallido" />} />
+        <Route path="/compra-exitosa" element={<CompraExitosa />} />
+        <Route path="/pago-fallido" element={<PagoFallido />} />
         <Route path="/login" element={<Login />} />
         <Route path="/registro" element={<Registro />} />
         <Route path="/nosotros" element={<Pendiente nombre="Nosotros" />} />

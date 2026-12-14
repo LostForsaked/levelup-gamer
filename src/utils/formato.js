@@ -22,3 +22,9 @@ export function alFallar(evento) {
   evento.currentTarget.onerror = null; // evita un bucle si también fallara la de reemplazo
   evento.currentTarget.src = IMAGEN_POR_DEFECTO;
 }
+
+//El precio del catalogo ya incluye el iva
+export function desgloseIva(total) {
+  const neto = Math.round(total / 1.19);
+  return { neto, iva: total - neto };
+}
