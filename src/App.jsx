@@ -1,122 +1,55 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { Routes, Route } from 'react-router-dom';
+import ProtectedRoute from './components/ProtectedRoute';
 
-function App() {
-  const [count, setCount] = useState(0)
+// Marcador temporal: cada uno se reemplaza por su página real a medida que la hagamos.
+const Pendiente = ({ nombre }) => (
+  <div className="container py-5">
+    <h2>{nombre}</h2>
+    <p className="text-muted">Página pendiente</p>
+  </div>
+);
 
+export default function App() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <Routes>
+      {/* ---------- Tienda (pública) ---------- */}
+      <Route path="/" element={<Pendiente nombre="Home" />} />
+      <Route path="/productos" element={<Pendiente nombre="Productos" />} />
+      <Route path="/productos/:id" element={<Pendiente nombre="Detalle del producto" />} />
+      <Route path="/categorias" element={<Pendiente nombre="Categorías" />} />
+      <Route path="/ofertas" element={<Pendiente nombre="Ofertas" />} />
+      <Route path="/carrito" element={<Pendiente nombre="Carrito" />} />
+      <Route path="/checkout" element={<Pendiente nombre="Checkout" />} />
+      {/* Rutas a las que el backend redirige al cliente después de Webpay */}
+      <Route path="/compra-exitosa" element={<Pendiente nombre="Compra exitosa" />} />
+      <Route path="/pago-fallido" element={<Pendiente nombre="Pago fallido" />} />
+      <Route path="/login" element={<Pendiente nombre="Inicio de sesión" />} />
+      <Route path="/registro" element={<Pendiente nombre="Registro" />} />
+      <Route path="/nosotros" element={<Pendiente nombre="Nosotros" />} />
+      <Route path="/blogs" element={<Pendiente nombre="Blogs" />} />
+      <Route path="/blogs/:id" element={<Pendiente nombre="Detalle del blog" />} />
+      <Route path="/contacto" element={<Pendiente nombre="Contacto" />} />
 
-      <div className="ticks"></div>
+      {/* ---------- Admin y Vendedor (el Vendedor solo ve productos y órdenes) ---------- */}
+      <Route element={<ProtectedRoute roles={['ADMINISTRADOR', 'VENDEDOR']} />}>
+        <Route path="/admin/productos" element={<Pendiente nombre="Admin: productos" />} />
+        <Route path="/admin/ordenes" element={<Pendiente nombre="Admin: órdenes" />} />
+        <Route path="/admin/ordenes/:id" element={<Pendiente nombre="Admin: detalle de orden" />} />
+      </Route>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      {/* ---------- Solo Administrador ---------- */}
+      <Route element={<ProtectedRoute roles={['ADMINISTRADOR']} />}>
+        <Route path="/admin" element={<Pendiente nombre="Admin: dashboard" />} />
+        <Route path="/admin/productos/nuevo" element={<Pendiente nombre="Admin: nuevo producto" />} />
+        <Route path="/admin/productos/:id/editar" element={<Pendiente nombre="Admin: editar producto" />} />
+        <Route path="/admin/criticos" element={<Pendiente nombre="Admin: productos críticos" />} />
+        <Route path="/admin/categorias" element={<Pendiente nombre="Admin: categorías" />} />
+        <Route path="/admin/usuarios" element={<Pendiente nombre="Admin: usuarios" />} />
+        <Route path="/admin/usuarios/nuevo" element={<Pendiente nombre="Admin: nuevo usuario" />} />
+        <Route path="/admin/usuarios/:id/editar" element={<Pendiente nombre="Admin: editar usuario" />} />
+      </Route>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <Route path="*" element={<Pendiente nombre="Página no encontrada" />} />
+    </Routes>
+  );
 }
-
-export default App
