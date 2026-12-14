@@ -16,6 +16,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Locale;
 
 //filtro que se ejecuta antes de que llegue a controller. revisa si un token es valido y onceperrequest hace que
 //se ejecute solo una vez
@@ -41,7 +42,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                 String rol = claims.get("rol", String.class);
 
                 var autenticacion = new UsernamePasswordAuthenticationToken(
-                        correo, null, List.of(new SimpleGrantedAuthority("ROLE_" + rol)));
+                        correo, null, List.of(new SimpleGrantedAuthority("ROLE_" + rol.toUpperCase(Locale.ROOT))));
                 SecurityContextHolder.getContext().setAuthentication(autenticacion);
 
             } catch (JwtException | IllegalArgumentException e) {

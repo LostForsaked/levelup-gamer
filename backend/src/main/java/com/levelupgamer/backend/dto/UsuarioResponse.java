@@ -14,7 +14,7 @@ public record UsuarioResponse(
         String correo,
         LocalDate fechaNacimiento,
         Rol tipoUsuario,
-        String Region,
+        String region,
         String comuna,
         String direccion
 ) {
