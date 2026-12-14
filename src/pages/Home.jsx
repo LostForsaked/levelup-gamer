@@ -19,11 +19,34 @@ export default function Home() {
   return (
     <>
       {/* Componente principal con la información de la tienda */}
-      <section className="bg-dark text-white py-5">
-        <div className="container text-center py-4">
-          <h1 className="display-5 fw-bold">Level Up Gamer</h1>
-          <p className="lead">Videojuegos y periféricos para llevar tu juego al siguiente nivel.</p>
-          <Link to="/productos" className="btn btn-primary btn-lg">Ver productos</Link>
+            <section className="hero text-white py-5">
+        <div className="container text-center py-5">
+          <h1 className="display-4 fw-bold">
+            Sube de nivel con <span className="text-info">Level Up Gamer</span>
+          </h1>
+          <p className="lead mb-4">
+            Videojuegos y periféricos para PC y consolas, con pago seguro por Webpay.
+          </p>
+          <Link to="/productos" className="btn btn-primary btn-lg me-2">Ver productos</Link>
+          <Link to="/ofertas" className="btn btn-outline-light btn-lg">Ver ofertas</Link>
+        </div>
+      </section>
+
+      <section className="container py-4">
+        <div className="row g-3 text-center">
+          {[
+            ['🎮', 'Los mejores títulos', 'Juegos para PC, PlayStation, Xbox y Nintendo.'],
+            ['🖱️', 'Periféricos pro', 'Teclados, mouse, audífonos y más.'],
+            ['🔒', 'Pago seguro', 'Pagos con Webpay Plus.'],
+          ].map(([icono, titulo, texto]) => (
+            <div className="col-md-4" key={titulo}>
+              <div className="card h-100 p-3">
+                <div className="fs-1">{icono}</div>
+                <h6 className="mb-1">{titulo}</h6>
+                <p className="text-muted small mb-0">{texto}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 

@@ -4,7 +4,7 @@ import { GoogleLogin } from '@react-oauth/google';
 import { useAuth } from '../context/AuthContext';
 import { mensajeDeError } from '../api/api';
 import Campo from '../components/Campo';
-import { validarCorreo, validarPassword } from '../utils/validaciones';
+import { validarCorreo, validarPassword } from '../utils/Validaciones';
 
 export default function Login() {
   const { login, loginConGoogle } = useAuth();

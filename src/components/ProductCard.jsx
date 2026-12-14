@@ -8,8 +8,8 @@ export default function ProductCard({ producto }) {
   const sinStock = producto.stock <= 0;
 
   return (
-    <div className="card h-100 shadow-sm">
-      <Link to={`/productos/${producto.id}`}>
+        <div className="card h-100 producto-card">
+      <Link to={`/productos/${producto.id}`} className="producto-img">
         <img src={producto.imagen || IMAGEN_POR_DEFECTO} onError={alFallar}
              className="card-img-top" alt={producto.nombre}
              style={{ height: 200, objectFit: 'cover' }} />

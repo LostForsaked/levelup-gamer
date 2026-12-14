@@ -7,6 +7,7 @@ import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import App from './App.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { CartProvider } from './context/CartContext.jsx';
+import './styles/tema.css';
 
 // El Client ID de Google es público (no es una clave secreta), por eso puede ir en el código.
 // Debe ser el mismo que usa el backend en application.properties.
