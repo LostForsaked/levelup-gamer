@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <!-- Google pide esta política al probar con http://localhost -->
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <title>Probar inicio de sesión con Google</title>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+        body { font-family: sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+        input { width: 100%; padding: .4rem; box-sizing: border-box; }
+        button { margin: 1rem 0; padding: .6rem 1rem; cursor: pointer; }
+        pre { background: #f4f4f4; padding: 1rem; white-space: pre-wrap; word-break: break-all; }
+        .ok { color: #0a7a2f; } .error { color: #b00020; }
+    </style>
+</head>
+<body>
+<h1>Probar inicio de sesión con Google</h1>
+
+<label>Client ID de Google
+    <input id="clientId" placeholder="xxxx.apps.googleusercontent.com">
+</label>
+<button id="cargar">1. Mostrar botón de Google</button>
+
+<div id="boton"></div>
+<h2 id="estado"></h2>
+<pre id="respuesta"></pre>
+
+<script>
+    // Paso 1: carga el botón de Google con tu Client ID.
+    document.getElementById('cargar').addEventListener('click', () => {
+      const clientId = document.getElementById('clientId').value.trim();
+      google.accounts.id.initialize({ client_id: clientId, callback: alRecibirCredencial });
+      google.accounts.id.renderButton(document.getElementById('boton'),
+        { theme: 'outline', size: 'large' });
+    });
+
+    // Paso 2: Google entrega "credential" (el ID token); se lo enviamos al backend.
+    async function alRecibirCredencial(respuestaGoogle) {
+      const estado = document.getElementById('estado');
+      const respuesta = document.getElementById('respuesta');
+      try {
+        const r = await fetch('/api/v1/auth/google', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ idToken: respuestaGoogle.credential })
+        });
+        const datos = await r.json().catch(() => ({}));
+        estado.textContent = 'Código HTTP: ' + r.status;
+        estado.className = r.status === 200 ? 'ok' : 'error';
+        respuesta.textContent = JSON.stringify(datos, null, 2);
+      } catch (e) {
+        estado.textContent = 'No se pudo conectar con el backend';
+        estado.className = 'error';
+        respuesta.textContent = String(e);
+      }
+    }
+</script>
+</body>
+</html>

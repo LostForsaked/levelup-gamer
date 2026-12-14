@@ -1,5 +1,6 @@
 package com.levelupgamer.backend.controller;
 
+import com.levelupgamer.backend.dto.GoogleLoginRequest;
 import com.levelupgamer.backend.dto.LoginRequest;
 import com.levelupgamer.backend.dto.LoginResponse;
 import com.levelupgamer.backend.service.AuthService;
@@ -10,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/v1/auth")
 @RequiredArgsConstructor
-public class AuthController {
+public class    AuthController {
 
     private final AuthService authService;
 
@@ -20,4 +21,11 @@ public class AuthController {
     public LoginResponse login(@Valid @RequestBody LoginRequest request){
         return authService.login(request);
     }
+
+    // inicio de sesion con google
+    @PostMapping("/google")
+    public LoginResponse loginGoogle(@Valid @RequestBody GoogleLoginRequest request) {
+        return authService.loginConGoogle(request.idToken());
+    }
 }
+

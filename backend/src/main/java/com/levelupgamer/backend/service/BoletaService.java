@@ -68,7 +68,7 @@ public class BoletaService {
         //Total en pesos enteros
         boleta.setTotal(total.setScale(0, RoundingMode.HALF_UP));
 
-        boleta.setEstado("PAGADA");
+        boleta.setEstado("PENDIENTE");
 
         return BoletaResponse.from(boletaRepository.save(boleta));
     }
@@ -82,6 +82,57 @@ public class BoletaService {
     public BoletaResponse obtenerPorId(Long id) {
         return boletaRepository.findById(id)
                 .map(BoletaResponse::from)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Boleta no encontrada: " + id));
+    }
+
+    // Flujo de pago con Webpay
+
+    // Guarda el token y la orden de compra que entregó Transbank.
+    @Transactional
+    public void registrarToken(Long id, String token, String ordenCompra) {
+        Boleta boleta = buscar(id);
+        boleta.setTokenWebpay(token);
+        boleta.setOrdenCompra(ordenCompra);
+        boletaRepository.save(boleta);
+    }
+
+    // El banco aprobó el pago: la boleta queda PAGADA.
+    @Transactional
+    public BoletaResponse marcarPagada(Long id, String codigoAutorizacion) {
+        Boleta boleta = buscar(id);
+        boleta.setEstado("PAGADA");
+        boleta.setCodigoAutorizacion(codigoAutorizacion);
+        return BoletaResponse.from(boletaRepository.save(boleta));
+    }
+
+    // El pago falló, se canceló o venció: la boleta pasa a RECHAZADA o EXPIRADA
+    // y se DEVUELVE el stock que se había reservado.
+    // Solo actúa si sigue PENDIENTE, así llamarlo dos veces no devuelve el stock dos veces.
+    @Transactional
+    public BoletaResponse marcarFallida(Long id, String estadoFinal) {
+        Boleta boleta = buscar(id);
+        if (!"PENDIENTE".equals(boleta.getEstado())) {
+            return BoletaResponse.from(boleta);
+        }
+        for (DetalleBoleta d : boleta.getDetalles()) {
+            Producto p = d.getProducto();
+            p.setStock(p.getStock() + d.getCantidad());
+            productoRepository.save(p);
+        }
+        boleta.setEstado(estadoFinal);
+        return BoletaResponse.from(boletaRepository.save(boleta));
+    }
+
+    // Busca una boleta por el token de Webpay (para el resumen de compra exitosa o fallida).
+    @Transactional(readOnly = true)
+    public BoletaResponse obtenerPorToken(String token) {
+        return boletaRepository.findByTokenWebpay(token)
+                .map(BoletaResponse::from)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Pago no encontrado"));
+    }
+
+    private Boleta buscar(Long id) {
+        return boletaRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Boleta no encontrada: " + id));
     }
 }

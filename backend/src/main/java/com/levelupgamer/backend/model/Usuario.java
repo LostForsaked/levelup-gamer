@@ -23,9 +23,7 @@ public class Usuario {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank
-    @Size(min = 7, max = 9)
-    @Column(nullable = false, unique = true, length = 9)
+    @Column(unique = true, length = 9)
     private String run;
 
     @NotBlank
@@ -59,9 +57,11 @@ public class Usuario {
 
     private String comuna;
 
-    @NotBlank
     @Size(max = 300)
-    @Column(nullable = false, length = 300)
+    @Column(length = 300)
     private String direccion;
+
+    @Column(length = 20)
+    private String proveedor = "LOCAL";
 
 }

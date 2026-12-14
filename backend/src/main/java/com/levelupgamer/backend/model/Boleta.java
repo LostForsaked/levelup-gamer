@@ -43,6 +43,15 @@ public class Boleta {
     @Column(length = 100)
     private String correoCliente;
 
+    @Column(length = 100, unique = true)
+    private String tokenWebpay;
+
+    @Column(length = 26)
+    private String ordenCompra;
+
+    @Column(length = 20)
+    private String codigoAutorizacion;
+
     @ManyToOne
     @JoinColumn(name = "id_usuario")
     private Usuario usuario;
