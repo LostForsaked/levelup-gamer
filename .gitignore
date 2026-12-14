@@ -1,0 +1,15 @@
+# Librerías: se regeneran con "npm install", nunca se suben
+node_modules
+dist
+dist-ssr
+
+# Variables locales y registros
+.env
+.env.local
+*.local
+*.log
+
+# Archivos del editor
+.idea
+.DS_Store
+.vscode/
