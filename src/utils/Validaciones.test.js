@@ -12,6 +12,7 @@ describe('validarTexto', () => {
   });
 });
 
+
 describe('validarCorreo', () => {
   it('accepts supported email domains and rejects unsupported ones', () => {
     expect(validarCorreo('jugador@gmail.com')).toBe('');
