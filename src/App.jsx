@@ -1,5 +1,7 @@
 import { Routes, Route } from 'react-router-dom';
 import ProtectedRoute from './components/ProtectedRoute';
+import Login from './pages/Login';
+import Registro from './pages/Registro';
 
 // Marcador temporal: cada uno se reemplaza por su página real a medida que la hagamos.
 const Pendiente = ({ nombre }) => (
@@ -23,8 +25,8 @@ export default function App() {
       {/* Rutas a las que el backend redirige al cliente después de Webpay */}
       <Route path="/compra-exitosa" element={<Pendiente nombre="Compra exitosa" />} />
       <Route path="/pago-fallido" element={<Pendiente nombre="Pago fallido" />} />
-      <Route path="/login" element={<Pendiente nombre="Inicio de sesión" />} />
-      <Route path="/registro" element={<Pendiente nombre="Registro" />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/registro" element={<Registro />} />
       <Route path="/nosotros" element={<Pendiente nombre="Nosotros" />} />
       <Route path="/blogs" element={<Pendiente nombre="Blogs" />} />
       <Route path="/blogs/:id" element={<Pendiente nombre="Detalle del blog" />} />
