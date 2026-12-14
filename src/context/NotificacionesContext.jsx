@@ -3,9 +3,9 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 const NotificacionesContext = createContext(null);
 
 const ESTILOS = {
-  success: { titulo: 'Listo', icono: 'bi-check-circle-fill', color: '#198754' },
-  danger: { titulo: 'No se pudo completar', icono: 'bi-exclamation-triangle-fill', color: '#b02a37' },
-  info: { titulo: 'Información', icono: 'bi-info-circle-fill', color: '#0d6efd' },
+  success: { titulo: '¡Todo listo!', icono: 'success' },
+  danger: { titulo: 'Algo salió mal', icono: 'danger' },
+  info: { titulo: 'Level Up', icono: 'info' },
 };
 
 function Notificacion({ id, mensaje, tipo, onDescartar }) {
@@ -18,27 +18,45 @@ function Notificacion({ id, mensaje, tipo, onDescartar }) {
 
   return (
     <div
-      className="toast show"
+      className={`notificacion notificacion--${tipo}`}
       role={tipo === 'danger' ? 'alert' : 'status'}
       aria-live={tipo === 'danger' ? 'assertive' : 'polite'}
       aria-atomic="true"
-      style={{
-        backgroundColor: '#211113',
-        border: `1px solid ${estilo.color}`,
-        color: '#fff5ee',
-      }}
     >
-      <div className="d-flex align-items-center px-3 py-2 border-bottom">
-        <i className={`bi ${estilo.icono} me-2`} style={{ color: estilo.color }} aria-hidden="true" />
-        <strong className="me-auto">{estilo.titulo}</strong>
-        <button
-          type="button"
-          className="btn-close btn-close-white ms-2"
-          aria-label="Cerrar notificación"
-          onClick={() => onDescartar(id)}
-        />
+      <span className="notificacion__icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          {estilo.icono === 'success' && (
+            <path d="m5 12.5 4.5 4.5L19 7" />
+          )}
+          {estilo.icono === 'danger' && (
+            <>
+              <path d="M12 3 2.8 19h18.4L12 3Z" />
+              <path d="M12 9v4m0 3h.01" />
+            </>
+          )}
+          {estilo.icono === 'info' && (
+            <>
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 11v5m0-8h.01" />
+            </>
+          )}
+        </svg>
+      </span>
+      <div className="notificacion__contenido">
+        <strong className="notificacion__titulo">{estilo.titulo}</strong>
+        <p className="notificacion__mensaje">{mensaje}</p>
       </div>
-      <div className="toast-body">{mensaje}</div>
+      <button
+        type="button"
+        className="notificacion__cerrar"
+        aria-label="Cerrar notificación"
+        onClick={() => onDescartar(id)}
+      >
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="m5 5 10 10M15 5 5 15" />
+        </svg>
+      </button>
+      <span className="notificacion__progreso" aria-hidden="true" />
     </div>
   );
 }
@@ -62,8 +80,8 @@ export function NotificacionesProvider({ children }) {
     <NotificacionesContext.Provider value={{ notificar }}>
       {children}
       <div
-        className="toast-container position-fixed top-0 end-0 p-3 d-flex flex-column gap-2"
-        style={{ zIndex: 1100 }}
+        className="notificaciones"
+        aria-label="Notificaciones"
       >
         {notificaciones.map(({ id, mensaje, tipo }) => (
           <Notificacion
