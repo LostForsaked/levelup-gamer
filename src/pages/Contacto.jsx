@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { 
   validarTexto, 
   validarCorreo 
 } from '../utils/Validaciones';
 import { useNotificaciones } from '../context/NotificacionesContext';
+import { Link } from 'react-router-dom';
 
 function Contacto() {
   const { notificar } = useNotificaciones();
@@ -39,8 +40,7 @@ function Contacto() {
   return (
     <main className="contacto-main my-5">
       <div className="contacto-logo text-center mb-4">
-        <img src="/img/Logo.jpg" alt="Logo Nata's Drip" width="80" className="rounded mb-2" />
-        <h1 className="fw-bold">Nata's Drip</h1>
+        <Link className="navbar-brand fw-bold fs-1" to="/">Level Up Gamer</Link>
       </div>
 
       <section className="contacto-container container" style={{ maxWidth: '600px' }}>
