@@ -28,3 +28,12 @@ export function desgloseIva(total) {
   const neto = Math.round(total / 1.19);
   return { neto, iva: total - neto };
 }
+
+// Color de la etiqueta según el estado de la boleta.
+export const claseEstado = (estado) =>
+  ({
+    PAGADA: 'bg-success',
+    PENDIENTE: 'bg-warning text-dark',
+    RECHAZADA: 'bg-danger',
+    EXPIRADA: 'bg-secondary',
+  }[estado] ?? 'bg-secondary');

@@ -1,7 +1,8 @@
 // Un campo de formulario con su etiqueta y su mensaje de error en tiempo real.
+// "tocado" evita mostrar errores antes de que el usuario haya pasado por el campo.
 export default function Campo({
   id, label, tipo = 'text', valor, onChange, onBlur, error, tocado,
-  placeholder, autoComplete, requerido = true, max,
+  placeholder, autoComplete, requerido = true, ...extra
 }) {
   const clase = tocado ? (error ? 'is-invalid' : 'is-valid') : '';
   return (
@@ -19,7 +20,7 @@ export default function Campo({
         onBlur={onBlur}
         placeholder={placeholder}
         autoComplete={autoComplete}
-        max={max}
+        {...extra}
       />
       {tocado && error && <div className="invalid-feedback">{error}</div>}
     </div>

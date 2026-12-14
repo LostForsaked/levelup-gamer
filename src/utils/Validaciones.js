@@ -45,3 +45,25 @@ export function validarRun(valor) {
   if (!digitoVerificadorCorrecto(v)) return 'El RUN no es válido (revise el dígito verificador)';
   return '';
 }
+
+// Precio: obligatorio, número mayor o igual a 0 (0 = producto FREE). Acepta decimales.
+export function validarPrecio(valor) {
+  if (String(valor).trim() === '') return 'El precio es obligatorio';
+  const n = Number(valor);
+  if (Number.isNaN(n)) return 'Debe ser un número';
+  if (n < 0) return 'El precio no puede ser negativo';
+  return '';
+}
+
+// Entero mayor o igual a 0. Si no es requerido, acepta vacío (ej: stock crítico).
+export function validarEntero(valor, requerido = true) {
+  const v = String(valor).trim();
+  if (v === '') return requerido ? 'Este campo es obligatorio' : '';
+  if (!/^\d+$/.test(v)) return 'Debe ser un número entero mayor o igual a 0';
+  return '';
+}
+
+// Texto opcional con largo máximo (ej: descripción).
+export function validarOpcional(valor, max) {
+  return valor.length > max ? `Máximo ${max} caracteres` : '';
+}
