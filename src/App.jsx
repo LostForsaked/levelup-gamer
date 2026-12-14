@@ -1,5 +1,9 @@
 import { Routes, Route } from 'react-router-dom';
 import ProtectedRoute from './components/ProtectedRoute';
+import Layout from './components/Layout';
+import Home from './pages/Home';
+import Productos from './pages/Productos';
+import DetalleProducto from './pages/DetalleProducto';
 import Login from './pages/Login';
 import Registro from './pages/Registro';
 
@@ -14,23 +18,25 @@ const Pendiente = ({ nombre }) => (
 export default function App() {
   return (
     <Routes>
-      {/* ---------- Tienda (pública) ---------- */}
-      <Route path="/" element={<Pendiente nombre="Home" />} />
-      <Route path="/productos" element={<Pendiente nombre="Productos" />} />
-      <Route path="/productos/:id" element={<Pendiente nombre="Detalle del producto" />} />
-      <Route path="/categorias" element={<Pendiente nombre="Categorías" />} />
-      <Route path="/ofertas" element={<Pendiente nombre="Ofertas" />} />
-      <Route path="/carrito" element={<Pendiente nombre="Carrito" />} />
-      <Route path="/checkout" element={<Pendiente nombre="Checkout" />} />
-      {/* Rutas a las que el backend redirige al cliente después de Webpay */}
-      <Route path="/compra-exitosa" element={<Pendiente nombre="Compra exitosa" />} />
-      <Route path="/pago-fallido" element={<Pendiente nombre="Pago fallido" />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/registro" element={<Registro />} />
-      <Route path="/nosotros" element={<Pendiente nombre="Nosotros" />} />
-      <Route path="/blogs" element={<Pendiente nombre="Blogs" />} />
-      <Route path="/blogs/:id" element={<Pendiente nombre="Detalle del blog" />} />
-      <Route path="/contacto" element={<Pendiente nombre="Contacto" />} />
+      {/* ---------- Tienda (pública), con menú y footer ---------- */}
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/productos" element={<Productos />} />
+        <Route path="/productos/:id" element={<DetalleProducto />} />
+        <Route path="/categorias" element={<Pendiente nombre="Categorías" />} />
+        <Route path="/ofertas" element={<Pendiente nombre="Ofertas" />} />
+        <Route path="/carrito" element={<Pendiente nombre="Carrito" />} />
+        <Route path="/checkout" element={<Pendiente nombre="Checkout" />} />
+        {/* Rutas a las que el backend redirige al cliente después de Webpay */}
+        <Route path="/compra-exitosa" element={<Pendiente nombre="Compra exitosa" />} />
+        <Route path="/pago-fallido" element={<Pendiente nombre="Pago fallido" />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/registro" element={<Registro />} />
+        <Route path="/nosotros" element={<Pendiente nombre="Nosotros" />} />
+        <Route path="/blogs" element={<Pendiente nombre="Blogs" />} />
+        <Route path="/blogs/:id" element={<Pendiente nombre="Detalle del blog" />} />
+        <Route path="/contacto" element={<Pendiente nombre="Contacto" />} />
+      </Route>
 
       {/* ---------- Admin y Vendedor (el Vendedor solo ve productos y órdenes) ---------- */}
       <Route element={<ProtectedRoute roles={['ADMINISTRADOR', 'VENDEDOR']} />}>
