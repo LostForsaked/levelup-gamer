@@ -7,6 +7,7 @@ import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import App from './App.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { CartProvider } from './context/CartContext.jsx';
+import { NotificacionesProvider } from './context/NotificacionesContext.jsx';
 import './styles/tema.css';
 
 // El Client ID de Google es público (no es una clave secreta), por eso puede ir en el código.
@@ -20,9 +21,11 @@ createRoot(document.getElementById('root')).render(
     <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
       <BrowserRouter>
         <AuthProvider>
-          <CartProvider>
-            <App />
-          </CartProvider>
+          <NotificacionesProvider>
+            <CartProvider>
+              <App />
+            </CartProvider>
+          </NotificacionesProvider>
         </AuthProvider>
       </BrowserRouter>
     </GoogleOAuthProvider>

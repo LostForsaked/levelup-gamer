@@ -22,6 +22,9 @@ import Ofertas from './pages/Ofertas';
 import Categorias from './pages/Categorias';
 import AdminCriticos from './pages/admin/AdminCriticos';
 import AdminCategorias from './pages/admin/AdminCategorias';
+import Blogs from './pages/Blogs';
+import DetalleBlog from './pages/DetalleBlog';
+import Contacto from './pages/Contacto';
 
 // Marcador temporal: cada uno se reemplaza por su página real a medida que la hagamos.
 const Pendiente = ({ nombre }) => (
@@ -48,9 +51,9 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/registro" element={<Registro />} />
         <Route path="/nosotros" element={<Pendiente nombre="Nosotros" />} />
-        <Route path="/blogs" element={<Pendiente nombre="Blogs" />} />
-        <Route path="/blogs/:id" element={<Pendiente nombre="Detalle del blog" />} />
-        <Route path="/contacto" element={<Pendiente nombre="Contacto" />} />
+        <Route path="/blogs" element={<Blogs />} />
+        <Route path="/blogs/:id" element={<DetalleBlog />} />
+        <Route path="/contacto" element={<Contacto/>} />
       </Route>
 
       {/* ---------- Panel: Administrador y Vendedor (el Vendedor solo ve productos y órdenes) ---------- */}
